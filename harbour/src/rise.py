@@ -48,7 +48,7 @@ def one(name, f, rise):
     d = np.maximum(se - zb[None], 0.0)
     V = d[:, :, :170].sum(axis=(1, 2)) * DXM * DXM
     Q = (su[:, 95:140, 170] * d[:, 95:140, 170]).sum(axis=1) * DXM
-    j, i = 115, 170                                                  # mid-channel in the narrows
+    j, i = 116, 170                                                  # mid-channel in the narrows, the chart's station
     sp = np.hypot(su[:, j - 1:j + 2, i - 1:i + 2].mean(axis=(1, 2)), sv[:, j - 1:j + 2, i - 1:i + 2].mean(axis=(1, 2)))
     uu = su[:, j - 1:j + 2, i - 1:i + 2].mean(axis=(1, 2))
     basin = slice(60, 200), slice(40, 170)
@@ -98,6 +98,24 @@ def main():
             return f"{v:.2f}"
         print(f"{k:24s}" + "".join(f"{fmt(r[k]):>26s}" for r in out))
     json.dump(out, open("work/rise.json", "w"), indent=1)
+    # the same, as a table for the journal
+    hg = lambda v: f"{v[0]:.3f} m, {v[1]:.1f}\u00b0"
+    rows = [("the land stands higher by", lambda r: "0" if r["rise_m"] == 0 else f"{r['rise_m'] * 100:.0f} cm"),
+            ("M2 at the wall", lambda r: hg(r["M2"])), ("S2", lambda r: hg(r["S2"])), ("M4", lambda r: hg(r["M4"])), ("M6", lambda r: hg(r["M6"])),
+            ("mean level at the wall, against the sea", lambda r: f"{r['dZ0_cm']:+.1f} cm"),
+            ("high waters, against the sea", lambda r: f"{r['hw_change_cm']:+.1f} cm"),
+            ("high waters at springs", lambda r: f"{r['hw_change_springs_cm']:+.1f} cm, {r['hw_later_min']:+.0f} min"),
+            ("low waters at springs", lambda r: f"{r['lw_change_springs_cm']:+.1f} cm, {r['lw_later_min']:+.0f} min"),
+            ("spring low water inside stands above the roads by", lambda r: f"{r['lw_held_springs_cm']:.0f} cm (most {r['lw_held_max_cm']:.0f})"),
+            ("and comes later than in the roads by", lambda r: f"{r['lw_lag_springs_min']:.0f} min"),
+            ("range of the greatest springs at the wall", lambda r: f"{r['range_springs_m'] / FT:.1f} ft"),
+            ("water the basin takes in on a spring tide", lambda r: f"{r['prism_Mm3']:.1f} million m\u00b3"),
+            ("stream in the narrows, flood / ebb", lambda r: f"{r['narrows_flood_kn']:.1f} / {r['narrows_ebb_kn']:.1f} kn"),
+            ("fall she would read on the gauge", lambda r: f"{r['she_reads_fall_cm']:.1f} cm"),
+            ("what the changed harbour adds to her differences", lambda r: f"{r['shape_rms_cm']:.1f} cm rms, {r['shape_max_cm']:.0f} at most")]
+    md = ["| | " + " | ".join(r["name"] for r in out) + " |", "|---|" + "---|" * len(out)]
+    for lab, f in rows: md.append(f"| {lab} | " + " | ".join(f(r) for r in out) + " |")
+    open("work/rise.md", "w").write("\n".join(md) + "\n")
 
     # ---- a figure: one day of springs at the wall, in the three harbours, with the sea outside
     t = base["t"]; m = (t >= 216) & (t <= 242)
@@ -109,8 +127,51 @@ def main():
                         width=1500, height=500, ylabel="feet about the mean level of the sea", zero=0,
                         xlabel="10 November 1893 at the harbour wall: as surveyed (black), forty winters on (dashed), 250 years on (grey); the sea in the roads dotted")
     open("work/fig-rise.svg", "w").write(svg)
-    # ---- and the basin at the top of that tide, three times: what is wet
+    maps(runs)
     return out
+
+
+def maps(runs, out="work/fig-rise-maps.png"):
+    """The basin and the reach at the bottom and the top of the spring tide of the 10th, in each harbour: what is wet."""
+    from PIL import Image, ImageDraw, ImageFont
+    from scipy import ndimage as ndi
+    PAPER, INK = (244, 238, 222), (26, 25, 22)
+    R0, R1, C0, C1, Z = 58, 202, 36, 300, 3
+    W, Hh = (C1 - C0) * Z, (R1 - R0) * Z
+    pad, top, left = 26, 74, 150
+    S = Image.new("RGB", (left + len(runs) * (W + pad), top + 2 * (Hh + pad) + 10), PAPER)
+    dr = ImageDraw.Draw(S)
+    f1 = ImageFont.truetype("fonts/OldStandardTT-italic-400.ttf", 30); f2 = ImageFont.truetype("fonts/OldStandardTT-normal-400.ttf", 26)
+    yy = np.arange(Hh)[:, None]
+    for k, q in enumerate(runs):
+        st, se, zb = q["snap"]
+        wall = se[:, 112, 193]
+        for row, idx in enumerate((int(np.argmin(wall)), int(np.argmax(wall)))):
+            z = ndi.zoom(zb[R0:R1, C0:C1].astype(float), Z, order=1)
+            e = ndi.zoom(se[idx, R0:R1, C0:C1].astype(float), Z, order=1)
+            d = np.maximum(e - z, 0)
+            wet = ndi.zoom((se[idx, R0:R1, C0:C1] - zb[R0:R1, C0:C1] > 0.05).astype(float), Z, order=1) > 0.5
+            land = z > 2.4 + q["rise"]                                  # above high water springs, as the land stands in that harbour
+            img = np.zeros((Hh, W, 3), float) + np.array(PAPER, float)
+            tone = np.clip(0.16 + 0.11 * np.log1p(d * 2.0), 0, 0.5)     # deeper water, darker
+            lines = ((yy % 6) < 2)                                      # water-lining
+            a = np.where(wet, tone + 0.22 * lines, 0.0)[..., None]
+            img = img * (1 - a) + np.array(INK, float) * a
+            hatch = (((np.arange(W)[None, :] + yy) % 7) < 1)
+            a2 = np.where(land, 0.10 + 0.30 * hatch, 0.0)[..., None]
+            img = img * (1 - a2) + np.array(INK, float) * a2
+            edge = ndi.binary_dilation(land, iterations=1) & ~land
+            img[edge] = INK
+            x0, y0 = left + k * (W + pad), top + row * (Hh + pad)
+            S.paste(Image.fromarray(img.astype(np.uint8)), (x0, y0))
+            dr.rectangle([x0, y0, x0 + W - 1, y0 + Hh - 1], outline=INK, width=2)
+            if row == 0:
+                lab = q["name"] if q["rise"] == 0 else f"{q['name']}: the land {q['rise'] * 100:.0f} cm higher"
+                dr.text((x0 + W / 2, top - 44), lab, font=f1, fill=INK, anchor="ma")
+            if k == 0:
+                dr.text((left - 16, y0 + Hh / 2 - 18), "low water" if row == 0 else "high water", font=f2, fill=INK, anchor="ra")
+                dr.text((left - 16, y0 + Hh / 2 + 14), "of springs", font=f2, fill=INK, anchor="ra")
+    S.save(out)
 
 
 if __name__ == "__main__":

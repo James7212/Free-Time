@@ -111,10 +111,26 @@ winter?). Yes, but slowly. With the weather I gave this sea, at 4 mm a
 year she can be sure after about 22 winters; at 1 mm a year, about 50.
 It is the work of a whole working life, which is what the poem says.
 
+**Raising the land** (Sonnet V: *the wall was climbing by degrees*).
+The same month run twice more with the land 16 cm higher, which is
+forty winters at 4 mm a year, and a metre higher. Predictions were
+committed before the runs finished; about two thirds held, and the
+misses all erred the same way. The result: with a metre of rise the
+basin takes in half the water, the stream in the narrows falls from 4
+knots to 2.4, and low water of springs stands 14 inches higher and
+comes 47 minutes later. High water, measured against the sea, moves by
+4 millimetres. Her table is a table of high waters, so the poem has it
+exactly: the sky is not at fault, the constants hold, *the fault is in
+the zero, in the sill*.
+
+![one day of springs in three harbours](figures/fig-rise.png)
+![what is wet](figures/fig-rise-maps.png)
+
 **Checks that do not depend on looking.** Water is conserved across
-three sections to between 1.5 and 6 per cent (the 6 is at the narrows
-and I believe it is my reconstruction, not a leak, but cannot prove it
-from what was saved). The basin takes in 37.6 million cubic metres on a
+the straight part of the reach to between 1 and 2 per cent (it reads up
+to 10 at the narrows, where the figure jumps from one section to the
+next in a way no real leak could, so that part is my reconstruction of
+the flow from what was saved). The basin takes in 37.6 million cubic metres on a
 spring tide; the stream in the narrows runs four knots.
 
 All of this, with the mistakes, is in the [journal](JOURNAL.md).
@@ -142,6 +158,8 @@ python3 src/reduce.py work/run-record.npz none work     # constants from Novembe
 python3 src/reduce.py             # then the datum, and the check against January
 python3 src/checks.py             # is water conserved
 python3 src/winters.py            # how many winters
+python3 src/run_sea.py rise 0.16 forty && python3 src/run_sea.py rise 1.00 far    # the land raised, ~40 min each
+python3 src/rise.py               # the three harbours compared
 python3 src/chart.py              # the engraving, as SVG
 node src/render_svg.js work/chart.svg chart.png chart.pdf 1
 python3 src/booklet.py && node src/render_html.js work/tide-tables.html tide-tables-1894.pdf

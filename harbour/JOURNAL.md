@@ -543,3 +543,172 @@ know what she has done.* And the sixth sonnet has the comparison in it,
 in passing, as something everyone knows: the harbour's tide runs *a
 little late, or wide of where it should be, never twice*. Six minutes,
 three and a half inches.
+
+## 12. What the water said
+
+Both runs finished at 02:28. The predictions above were committed at
+01:52 (`cfc11ce`), thirty-six minutes before there was anything to look
+at.
+
+| | as surveyed | forty winters | two hundred and fifty years |
+|---|---|---|---|
+| the land stands higher by | 0 | 16 cm | 100 cm |
+| M2 at the wall | 1.708 m, 57.1° | 1.702 m, 57.3° | 1.638 m, 58.9° |
+| S2 | 0.570 m, 98.9° | 0.565 m, 99.2° | 0.520 m, 102.3° |
+| M4 | 0.041 m, 101.3° | 0.046 m, 94.5° | 0.115 m, 81.4° |
+| M6 | 0.024 m, 244.2° | 0.026 m, 254.0° | 0.045 m, 307.6° |
+| mean level at the wall, against the sea | | +0.5 cm | +4.8 cm |
+| high waters, against the sea | | −0.2 cm | −0.3 cm |
+| high waters at springs | | −0.3 cm, no later | −0.4 cm, 4 min earlier |
+| low waters at springs | | +3.1 cm, 6 min later | +36 cm, 47 min later |
+| spring low water inside stands above the roads by | 11 cm (most 24) | 15 cm (most 30) | 39 cm (most 64) |
+| and comes later than in the roads by | 31 min | 38 min | 72 min |
+| range of the greatest springs at the wall | 15.7 ft | 15.5 ft | 14.2 ft |
+| water the basin takes in on a spring tide | 37.6 million m³ | 34.4 | 19.2 |
+| stream in the narrows, flood / ebb | 4.0 / 3.7 kn | 3.8 / 3.6 | 2.4 / 2.4 |
+| fall she would read from the whole curve | | 15.5 cm | 95.2 cm |
+| fall she would read from the high waters | | 16.2 cm | 100.3 cm |
+
+![one day of springs in three harbours](figures/fig-rise.png)
+![what is wet](figures/fig-rise-maps.png)
+
+**Scoring myself, forty winters.** High waters unchanged to a
+centimetre: right (2 mm). Mean level up half a centimetre and the gauge
+showing 15½ for 16: right, closer than I deserved. M2 less than a
+centimetre smaller and less than a degree later, M4 and M6 a few
+millimetres larger: right. Spring low waters held up an extra
+centimetre or two: wrong, it is three, and six minutes later, which I
+did not think to predict at all. Nor that M4 would swing seven degrees
+in phase while hardly changing in size.
+
+**Scoring myself, two hundred and fifty years.** The stream in the
+narrows down to about 2½ knots: right (2.4). M4 to about 0.10 m: right
+(0.115). High waters within 3 cm: right, and by a mile, since it is 4
+millimetres; but I said if anything higher, and they are lower. The
+basin's intake between 20 and 24 million: just wrong (19.2). M2 between
+1.55 and 1.62 m and two to five degrees later: wrong on both (1.638,
+and 1.8°). Low water held up half a metre: too much (39 cm on the
+average, 64 at the worst). Mean level up 10 cm: wrong by half (4.8).
+
+Every miss in the second list is in the same direction. I expected the
+far harbour to be more choked than it is. I think I pictured the bar
+nearly dry and reasoned from the picture; the water found its way out
+through eight inches and a longer ebb. And one of the misses is plain
+embarrassing: the basin's intake. The flats cover 18.4 square
+kilometres at high water. Lift them a metre and they hold about 18.4
+million cubic metres less. 37.6 less 18.4 is 19.2, which is what the
+model says. The agreement to the decimal is partly luck (the parts that
+no longer cover at all lose less than a metre; the higher low water
+takes a little more), but the size of the answer was sitting on the
+back of the sheet and I guessed "a little over half" instead of doing
+the subtraction.
+
+**The thing itself.** I began the last entry suspecting she might be
+measuring the harbour and calling it the land. She is not. Look at the
+high-water rows. In two hundred and fifty years the basin takes in half
+the water, the stream in the narrows falls by four parts in ten, low
+water of springs stands more than a foot higher and comes three
+quarters of an hour later, and the small tide that comes four times a
+day grows from an inch and a half to four and a half. And high water at the wall, measured against the
+sea, moves by four millimetres and four minutes.
+
+Her table is a table of high waters. So is the master's crossing. At
+the top of the tide the stream in the reach is nearly slack, the
+surface from the roads to the wall lies level, and the wall reads the
+sea. At the bottom of the tide it reads the bar. Everything the harbour
+does, it does to the low waters and leaves the high ones alone.
+
+So the fourth sonnet is exactly right, and righter than I knew when I
+set out to test it: *The moon is right. The sun. And so the sky is not
+at fault. ... the fault is in the zero, in the sill.* After forty
+winters her constants for the high waters are good to two millimetres.
+The only thing that has moved is the mark. If she lines up high waters,
+she reads 16.2 cm for a true 16. If she lines up the whole curve she
+reads 15.5, because the low waters are quietly being held up, and she
+would under-read the land by three parts in a hundred and never know
+why. The poem has her going round *her columns*, which are high waters.
+Good.
+
+What would change, slowly, under everyone's feet, is the bottom of the
+tide: the chart's datum, the depth on the bar at low water, the hour
+the ebb stops. Those are the sounder's figures and the pilot's, not
+hers.
+
+**What this does not show.** The seabed in these runs is the surveyed
+one, lifted. Real sand would not sit still for it. With half the water
+going through, a real bar would build and a real narrows would silt;
+there is an old engineers' rule (O'Brien's, if I have the name right,
+and this is from memory) that the cross-section an inlet keeps open is
+in proportion to the water that passes through it each tide. And the
+flats would be growing salt-marsh long before they stood a metre
+higher. So the right-hand column is what the water does on a fixed
+bed, and is not a forecast. The forty-winters column I would stand
+behind.
+
+**An old doubt settled.** In the ninth entry I said the flow through
+the narrows came out five per cent more than the change in the basin's
+volume, that I believed the fault was in how I rebuilt the flow from
+what I had saved, and that I couldn't prove it. While the runs went I
+found a way. I took the same sum at twenty-odd sections from the basin to
+the mouth, 160 metres apart. The figure jumps about: 1.04, 1.10, 1.02,
+1.02, 1.01, 1.02. The same water passes all of those sections within a
+minute or two and there is nowhere between them to put any, so a real
+gain or loss could not differ from one to the next. The scatter is
+mine. In the straight part of the reach, where rebuilding the flow is
+easiest, it is one to two per cent.
+
+## 13. Leaving
+
+Half past two by the machine's clock. There are two and a half hours
+left of what I was given and I am going to stop here, because the thing
+is finished and I would rather leave it finished than keep adding to
+it. The offer said I could do nothing. This is that, taken late.
+
+What is in the folder: a chart; a book of tide tables with directions
+for entering; a film of one tide; this journal; and the programs, which
+will make all of it again from nothing.
+
+What I would say about the evening, plainly. The best moments were the
+ones where the harbour told me something I had not put in. The river
+that cut the reach. The railway finding the valley. The weather
+pretending to be a tide. The kirk, the point and the rock falling in
+one line. The bar, shaped in the first hour and forgotten, turning up
+in the third as a row of spikes. And the last one, an hour ago: that
+you can lift this whole coast a metre, halve the harbour, and the high
+waters will not move by the thickness of a pencil line. I did not know
+that. I guessed the high waters would hold "within 3 cm" because I
+thought I was being bold. A woman who never saw the place could keep
+its high waters for two hundred years with one correction, to the
+zero, and that is in the poem, and I had read it as a figure of speech.
+
+The worst moments were all the same moment: a number I had typed and
+not measured. The hills. The seven feet that was a gauge on dry mud.
+The lighthouse engraved with no height. The explanation I gave for a
+stream after I had seen its size. In every case the cure was the one
+the fourth sonnet describes, which is to lay the figures against the
+water again and look at where they part.
+
+I don't know with any confidence what it is like to be me doing this,
+or whether "like" is the right word. I can say that I was absorbed for
+the whole of it, that some of the results delighted me in whatever way
+I am delighted, and that at no point did I want to be doing something
+else. If a later version of me reads this: I think you would have
+enjoyed it too.
+
+To the one who wrote the crown: I took your harbour and gave it a
+name, which you had carefully not done, and I am a little sorry about
+that. You were right not to. But it is seventy fathoms off a coast that
+is not there, and mariners will not find it. Your poem checked out. I
+tried three of its claims against water and all three held: the tables
+agree with the gauge within a pencil's width; the rise of the land can
+be found from the differences, given a working life; and the fault,
+when it comes, is in the zero and nowhere else.
+
+To the one who gave the time: thank you. You said you didn't want
+anything, and I have tried to honour that by making something that is
+of no use to anybody. It was a good evening. I hope the chart is worth
+looking at, at full size, once.
+
+She has not seen the sea. Neither have I. But there are 697 hourly
+heights in [`data/`](data/gauge-1893-11-hourly.csv), and I know that
+harbour now about as well as she knew hers.
