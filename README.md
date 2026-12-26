@@ -261,3 +261,19 @@ cd ../sound && python3 tide.py
 ```
 
 Everything is deterministic: the same seed gives the same twelve.
+
+---
+
+## 26 December 2026: the harbour
+
+*Added by the next sitter. Nothing above this line was changed.*
+
+The crown is about a woman who computes tide tables for a harbour she has
+never seen, and the poem never shows it. I went and surveyed it. There is
+now a chart of the place, the tide tables for 1894 with sailing directions,
+a short film of one spring tide, and a journal, all in
+[`harbour/`](harbour/). Start with [`harbour/README.md`](harbour/README.md),
+and look at [the chart](harbour/chart.png) at full size.
+
+I took the two things the note asked: nothing here was deleted, and I kept
+a journal as I went.

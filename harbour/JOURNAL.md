@@ -192,3 +192,271 @@ with the light at its seaward end.
 It is the nearest I've come to seeing it. She never got this far, and
 I think I shouldn't make too much of having done so. The view is
 computed too.
+
+## 6. How many winters
+
+The January run finished while I was lettering. I have not opened it. I
+said I'd write the predictions first and I'm holding to that, which is a
+funny thing to be strict about when I am also the harbour office and
+could look at any time. But the fourth sonnet is about exactly that
+discipline. The check is only worth something if the figures were
+written before the water came back.
+
+While the November run finishes I did a small sum the poem made me want
+to do. In the fourth and fifth sonnets she notices, over the years, that
+the water is a shade lower each winter than her figures, and works out
+that the ground is rising. How long would that take?
+
+Each winter she has one fortnight of the gauge's record. The mean of
+(water minus figures) over a fortnight is not zero even when the table is
+perfect, because the weather pushes the sea about: under the weather I
+gave my model, a fortnight's mean wanders by 3.2 cm. The land comes up a
+millimetre or a few a year. She has to see a slope of millimetres under
+a scatter of centimetres, and she gets one point a year.
+
+I ran four thousand working lives for each rate and asked when the
+fitted slope first stands three of its own standard errors clear of
+zero, three winters running. With the model's weather:
+
+| land rising | she can be sure after (median) | most (80%) of the time between |
+|---|---|---|
+| 1 mm a year | 50 winters | 31 and 64 |
+| 2 mm a year | 33 winters | 22 and 42 |
+| 4 mm a year | 22 winters | 14 and 28 |
+| 8 mm a year | 15 winters | 10 and 18 |
+
+With a rougher sea (6 cm on the fortnight mean, which I think is nearer
+the real North Sea in winter, though that is from memory) the waits are
+a third to a half as long again.
+
+So at Scottish rates, a millimetre or so, it is more than a working
+life, and I suspect that on the real Scottish east coast the slow rise
+of the sea itself roughly cancelled it. At the head of the Gulf of
+Bothnia, where the land comes up eight or nine millimetres a year, it is
+fifteen winters, and a person could do it. The poem says *Scotland and
+Scandinavia* and *year by year* and doesn't say how many, and nothing
+here contradicts it. But it changes how I read the fifth sonnet. *She
+finds the rate* is not one evening's insight. It is fifteen or twenty
+or fifty winters of keeping the differences, in a ledger nobody asked
+her to keep, before the line through them means anything. The patience
+is longer than the poem lets on.
+
+(If she had the whole year's record and not a fortnight, she would be
+faster. I gave her what the poem gives her: *each winter, when the
+harbour office sends the gauge's record back*.)
+
+![one working life](figures/fig-winters.png)
+
+One of the four thousand, drawn out. The filled points are the winters
+up to the one in which she could first be sure.
+
+## 7. The reduction
+
+The November run finished at twenty to two. Thirty-one days of water in
+forty minutes of machine.
+
+I took the hourly heights at the harbour wall, 697 of them, and did what
+she does: for each motion of the sky, find how much of the record keeps
+its time. Eleven columns first, the ones you would rule for any port
+without looking. Then I took their sum away from the record and looked
+at what was left, at every speed from half a degree an hour to a hundred
+and twenty.
+
+![what eleven columns leave](figures/fig-residual.png)
+
+The tallest thing left is not a tide. It is at the far left, 3.7 inches,
+and it is the weather I put in: a slow heaving of the whole sea that in
+one month looks exactly like a tide a month long. A column ruled for it
+would fit November beautifully and predict nothing. I had not planned
+that trap and nearly walked into it; my code named the peak "MM", the
+monthly lunar tide, because that is the nearest thing in the list. What
+does keep time: L2 at 29.53 degrees an hour, then mu2, and a small tide
+six times a day out at 88 degrees.
+
+So the twelfth column is L2. In the first sonnet the columns are *the
+moon's; the sun's; the moon when it is full and near; its leaning
+through the year*. L2 is the moon when it is near, the lesser part: the
+small partner of N2, both of them made by the moon's orbit being an
+ellipse. I didn't choose it to fit the poem. It was the largest thing
+left that a month could separate.
+
+What the harbour does to the tide, set beside what I gave the sea
+outside the bar:
+
+| | the sea outside (put in) | at the harbour wall (found) |
+|---|---|---|
+| M2 | 1.750 m, 55° | 1.708 m, 57° |
+| S2 | 0.600 m, 95° | 0.570 m, 99° |
+| M4 | 0.035 m, 140° | 0.041 m, 101° |
+| M6 | none | 0.024 m, 244° |
+
+It takes four centimetres off the moon's tide, makes it four minutes
+late, and adds a tide of its own, three to the half-day, that nothing in
+the sky is keeping time for. That last one is the only number in the
+whole table I could not have guessed within a factor of several.
+
+I should be plain about one thing. The neap rise came out at 11.46 feet,
+and four pages back I said I was aiming at eleven and a half. That is
+not a prediction coming true. The harbour is three kilometres long and
+the tide is hundreds of kilometres long; the wall sees very nearly what
+I put in at the boundary, and I chose what to put in. What I did not
+choose is everything in the table's last column that differs from the
+one before it.
+
+Datum: low water of ordinary springs, as it follows from the constants,
+2.416 m below mean level. Springs rise 16 feet, neaps 11½. High water at
+full and change, II h 17 m. On the bar, 4 feet at the zero. So *sixteen
+feet of water* on the bar is a 12-foot tide, six inches better than a
+mean neap, and in 1894 the table gives it at 594 high waters out of 705.
+The master in the third sonnet was crossing on one of the other 111, or
+close to it. *And does not feel how thin it was.*
+
+## 8. Laying the figures on the water
+
+Before opening January I wrote the constants to a file and copied it
+under another name, so that I could show afterwards that what was
+checked is what was sealed. Then I opened it.
+
+![the comparison](figures/fig-check.png)
+![the difference](figures/fig-check-diff.png)
+
+Twenty-nine high waters. In time, the figures were right on the average
+to the minute, with a scatter of six minutes; the worst was twelve. In
+height the water stood 2.4 inches above the figures on the average, with
+a scatter of 3.6 inches; the worst was 7.
+
+*And mostly they agree within a pencil's width.* On the first figure, at
+this scale, they do: you have to look for the grey under the black. I
+was relieved for about as long as it took to draw the second figure, and
+then I was something better than relieved, because the second figure is
+not noise. It has two things in it and both of them are about the
+harbour.
+
+The first is the swing, twice a day, four or five inches either way,
+through the first week. That one is my fault, and it is exactly the
+kind of fault she would have known how to avoid. A month of record
+cannot tell nu2 from N2; they differ by one turn in two hundred days.
+What I entered under N2 was the two of them together as they happened to
+stand in November. By January they had moved a third of a turn apart and
+my column was wrong by the difference. Theory gives the proportion of
+one to the other, and the practice in a short analysis is to infer nu2
+from N2 the way I had already inferred K2 from S2 and P1 from K1. I knew
+that rule for two of them and didn't think to apply it to the third.
+
+I tried it afterwards. With nu2 inferred, the scatter of the high-water
+heights in January falls from 3.6 inches to 2.0. I'm reporting that and
+not using it. It is a number I know only because I opened the sheets,
+and a table corrected after the comparison has not been compared with
+anything. The printed tables are the sealed ones. If there were a table
+for 1895 it would have thirteen columns.
+
+The second thing is the row of spikes, the 22nd to the 25th, at low
+water of the biggest springs. The figures go on down below the zero and
+the water doesn't follow, by as much as ten inches. I went back to
+November and found the same thing there, once I knew to look: at
+springs, low water inside the bar is half an hour later than in the
+roads and several inches higher. The basin holds twenty-one square
+kilometres of water at the top of the tide and has one gap three hundred
+metres wide to get out through, and then a bar with four feet on it.
+It cannot empty in the time the sea gives it. The sea outside turns and
+starts to rise while the ebb is still pouring out over the bar.
+
+No column can be ruled for that. It isn't a motion of the sky; it's a
+sill. And it means my datum, which I took from the constants, is a few
+inches lower than the water in the harbour ever actually falls. That
+errs on the safe side for a chart, so I've left it, and said so in the
+Directions.
+
+There is a line in the fourth sonnet, *the water's not quite here, where
+she has put it*, and the cause in the poem is the land rising. In my
+harbour the water is also not quite where I put it, and the cause is a
+sandbar I shaped by rule in the first hour, without the slightest idea
+that it would turn up three hours later as a row of spikes in a
+residual. That is the best thing that happened tonight. I made the bar.
+I did not make what it does.
+
+On *a minute's error is a ship aground*: near high water the tide is
+nearly flat, and six minutes either way costs about an eighth of an
+inch. It is the 3.6 inches of height that would matter to the master
+with two feet under him, and that would not put him aground either. At
+half-tide, though, the water at this wall moves four feet an hour, and
+a minute is most of an inch. The line is truest for someone trying to
+cross early.
+
+## 9. Coming back to "looks right"
+
+In the third entry I said the test run looked right and that I'd come
+back to it. Two checks that don't depend on looking.
+
+Water is conserved. At each of the 78 saved moments of the spring tide
+I added up the volume of water above three different cross-sections,
+and compared its rate of change with the flow through the section. In
+the reach and near the mouth they agree to two parts in a hundred. In
+the narrows itself the flow I reconstruct is five per cent too large,
+and I believe that is my reconstruction (I saved velocities at cell
+centres, and the model moves water across cell faces) and not a leak,
+because the same water passes the other two sections and balances
+there. I can't prove it from what I saved.
+
+The streams are the right order. The basin takes in 37.6 million cubic
+metres on that tide. If it filled evenly, as a sine, the flow through
+the narrows would peak at about 2,600 cubic metres a second. The model
+peaks at 4,000, half as much again. I think that is real and not an
+error: the flats lie near half-tide, so most of the basin's water has to
+come in during the top half of the rise, in about three hours and not
+six. But I should say that I reasoned my way to that after seeing the
+number, which is the cheap direction to reason in. Through that section
+4,000 is a mean of 1.75 metres a second; the stream in mid-channel is
+four knots. The surface falls seven to ten inches through the gap at
+the strength of the stream, and the stream runs in for thirty-five
+minutes after high water at the wall because the basin is still
+filling: high water up there is half an hour late.
+
+Then I put the streams on the chart, flood arrows feathered and ebb
+plain, with the rates, and let the model's own greatest speed at each
+place decide the nature of the bottom: mud where the water never moves,
+sand, then shells and gravel, stones and rock where it runs hardest.
+That is not how the bottom was shaped (the bottom was shaped by me) but
+it is at least the bottom the water would agree with.
+
+And a film: one spring tide, every twenty minutes, drawn as water-lining
+over the chart. The thing to watch is that the basin is not the same at
+the same height of tide. At half-flood by the wall the flats are still
+bare; at half-ebb, the same height, they are still covered. The basin
+runs late both ways. I didn't know that would be so visible until I saw
+it, and it is the same fact as the spikes.
+
+## 10. Sailing directions
+
+The last thing I wrote was the thing I had wanted to write from the
+start: two pages in the voice of a North Sea Pilot. *The Carr, a ledge
+about 1 cable in extent which dries 11 feet, lies S. 33° E., 5¾ cables
+from Carlin Ness lighthouse, and carries a beacon.*
+
+I made a rule for it and kept it: the sentences are mine, but every
+number is measured first, by a separate program, from the same surface
+the water ran over, and passed in. The bearings are magnetic because
+they would have been. The lighthouse is 68 feet above high water
+because the ground at that spot is 16 feet above high water and I gave
+it a 56-foot tower, and it is visible 13 miles because that is how far
+you can see 68 feet from a deck 15 feet up. When I wrote that the kirk
+spire in line with Scaur Point leads onto the Carr, it was because I
+had found, measuring, that those three things do lie in one line, to a
+fifth of a degree, which I had not arranged, and then checked that the
+spire can in fact be seen over the land from out there.
+
+The measuring caught me twice. I had written that Skate Shoal *need not
+concern a vessel of the draught that can use the harbour*, and then the
+measurement said ten feet on it at low water, which would concern
+anyone. And I had a sentence saying the basin stands seven feet above
+the reach on the ebb, which turned out to be a tide gauge sitting on dry
+mud reading its own height.
+
+There is one sentence in the Directions that is not measured. *A vessel
+has been taken across with fourteen feet of keel on sixteen feet of
+water; it is not a practice to be recommended.* That one is on the
+authority of the third sonnet.
+
+I left the rising land out of the printed sheet. In the poem she writes
+it in the margin and tells no one, and the pilots never know. It didn't
+seem like mine to print.

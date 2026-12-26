@@ -208,12 +208,34 @@ def gather():
             if prev: lag[kind].append((ts - prev[-1]) * 60)
         F["slack_after_hw_min"] = float(np.mean(lag["H"])) if lag["H"] else None
         F["slack_after_lw_min"] = float(np.mean(lag["L"])) if lag["L"] else None
-        # the fall of the surface through the Narrows at the strength of the ebb: basin gauge above the sill gauge
-        d = r["rec"][m, names.index("basin")] - r["rec"][m, names.index("sill")]
-        F["basin_above_sill_max_ft"] = float(d.max() / FT); F["basin_below_sill_max_ft"] = float(-d.min() / FT)
-        tb = computer.turning_points(r["t"][m], r["rec"][m, names.index("basin")])
-        hb = [a for a, b, c in tb if c == "H"]; hs = [a for a, b, c in tp if c == "H"]
-        F["basin_hw_late_min"] = float(np.mean([min(hb, key=lambda q: abs(q - a)) - a for a in hs]) * 60)
+        # the fall of the surface through the Narrows: a channel cell just inside against one just outside, both always wet
+        se, zb = r["snap_eta"], r["zb"]
+        def chan(i0, j0):
+            sub = zb[j0 - 4:j0 + 5, i0]; jj = j0 - 4 + int(np.argmin(sub)); return jj, i0
+        ji, ii = chan(162, 116); jo, io = chan(178, 117)
+        head = se[:, ji, ii] - se[:, jo, io]
+        F["narrows_head_ebb_ft"] = float(head.max() / FT); F["narrows_head_flood_ft"] = float(-head.min() / FT)
+        F["narrows_head_cells_depth"] = (float((se[:, ji, ii] - zb[ji, ii]).min()), float((se[:, jo, io] - zb[jo, io]).min()))
+        # high water in the basin against high water at the wall (the basin gauge dries, so take the highest reading near each)
+        tb, yb = r["t"], r["rec"][:, names.index("basin")]
+        lagb = []
+        for a_, b_, c_ in tp:
+            if c_ != "H": continue
+            w = (tb > a_ - 2.5) & (tb < a_ + 2.5)
+            lagb.append((tb[w][np.argmax(yb[w])] - a_) * 60)
+        F["basin_hw_late_min"] = float(np.mean(lagb))
+        # low water within the bar against low water in the roads, over the whole month, at springs
+        mm = r["t"] > 48
+        ts_ = computer.turning_points(r["t"][mm], r["rec"][mm, names.index("sill")]); to_ = computer.turning_points(r["t"][mm], r["rec"][mm, names.index("roads")])
+        dl, dh = [], []
+        for a_, b_, c_ in to_:
+            if c_ != "L" or b_ > -1.9: continue
+            near = min((x for x in ts_ if x[2] == "L"), key=lambda x: abs(x[0] - a_))
+            dl.append((near[0] - a_) * 60); dh.append(near[1] - b_)
+        F["lw_springs_late_min"] = float(np.mean(dl)); F["lw_springs_higher_in"] = (float(np.mean(dh) / FT * 12), float(np.max(dh) / FT * 12)); F["lw_springs_n"] = len(dl)
+        dh2 = [min((x for x in ts_ if x[2] == "H"), key=lambda x: abs(x[0] - a_))[0] - a_ for a_, b_, c_ in to_ if c_ == "H"]
+        dh2 = [q for q in dh2 if abs(q) < 1.5]
+        F["hw_late_min"] = float(np.mean(dh2) * 60)
     return F
 
 

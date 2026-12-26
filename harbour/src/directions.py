@@ -65,7 +65,7 @@ def write(F, T):
       f'The spire of the Kirk in line with Scaur Point, {mb(F["kirk_scaur_carr"][0])}, leads upon the Carr; the spire kept well open southward of the point leads southward of both.</p>')
     A(f'<p><b>The Girdle</b>, which dries {ftw(girdle["top_ft"])} feet and has a beacon, lies {mb(girdle["from_light"][0])}, {miles(girdle["from_light"][1])} miles from the lighthouse, '
       f'off Herrick Head, and is well clear of a vessel bound in. <b>Skate Shoal</b>, a patch of {fm(-skate["top_ft"] * FT / FM)} fathoms, lies {cables(skate["off_line_m"])} cables southward of the line of the beacons, '
-      f'{miles(skate["from_bar"][1])} mile{"s" if skate["from_bar"][1] / MILE > 1.12 else ""} outside the bar; the sea breaks on it in easterly gales at low water.</p>'.replace("the sea breaks on it in easterly gales at low water.", "it need not concern a vessel of the draught that can use the harbour."))
+      f'{miles(skate["from_bar"][1])} mile{"s" if skate["from_bar"][1] / MILE > 1.12 else ""} outside the bar; the sea breaks on it in easterly gales at low water.</p>'.replace("the sea breaks on it in easterly gales at low water.", "it should be given a berth at low water."))
     A(f'<h3>The Bar.</h3><p>The sands thrown up off the entrance form a bar, the crest of which is {cables(F["bar_from_pier"][1])} cables eastward of the pier-head '
       f'and {cables(F["bar_from_light"][1])} cables {point(mag(F["bar_from_light"][0]))} of the lighthouse. On the line of the beacons there are {frac(F["bar_depth_ft"], 2)} feet at low water of ordinary springs, '
       f'and less than 2 fathoms for {cables(F["bar_length_m"], 2)} cables. The best water is a swatch about {cables(F["fair_width_m"], 2)} cables wide between the North Bank and Partan Sand, '
@@ -75,9 +75,10 @@ def write(F, T):
     A(f'<h3>Tides.</h3><p>It is high water at the harbour wall, on full and change, at {T["hwfc"]}; ordinary springs rise {T["springs"]} feet, neaps {T["neaps"]} feet. '
       f'The depth on the bar at high water is the height given in the tables added to {frac(F["bar_depth_ft"], 2)} feet. {T["sixteen"]}</p>')
     if S:
-        A(f'<p>Outside the bar the streams are weak, not exceeding {rate("roads", "flood") if S.get("roads") else "\u2014"} knot in the Roads. On the bar the flood sets {sets("bar", "flood")} and the ebb {sets("bar", "ebb")}, '
-          f'{rate("bar", "flood")} and {rate("bar", "ebb")} knots at springs. In the Reach they follow the channel at {rate("reach", "flood")} to {rate("reach", "ebb")} knots; '
-          f'in the Narrows the flood attains {rate("narrows", "flood")} knots and the ebb {rate("narrows", "ebb")}. {T.get("slack", "")}</p>')
+        A(f'<p>In the Roads the streams are weak, less than a quarter of a knot. On the bar at springs the flood sets {sets("bar", "flood")} at {rate("bar", "flood")} knots, and the ebb {sets("bar", "ebb")} at {rate("bar", "ebb")}, '
+          f'the ebb being much the stronger and running until the sea outside has begun to rise. In the Reach the streams follow the channel, {rate("reach", "flood")} knots on the flood and {rate("reach", "ebb")} on the ebb; '
+          f'in the Narrows they attain {rate("narrows", "flood")} and {rate("narrows", "ebb")} knots, with a fall of the surface through the gap of {T["head"]} inches. {T.get("slack", "")}</p>')
+        A(f'<p>{T.get("lw", "")}</p>')
     A(f'<h3>To enter.</h3><p>From the northward, pass a full mile eastward of Carlin Ness, and do not haul in for the land until the beacons are coming into line. '
       f'From the southward, pass {cables(F["south_off_girdle"], 2)} cables outside the Girdle beacon and bring the lighthouse to bear {mb(F["south_brg"])}; steer for it on that bearing, '
       f'which leads {cables(F["south_off_skate"], 2)} cables westward of Skate Shoal, until the beacons are in line. '

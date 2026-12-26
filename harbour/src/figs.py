@@ -2,6 +2,7 @@
 import os
 FONTS = os.path.abspath("fonts")
 INK = "#1a1814"; PAPER = "#f6f0df"
+_N = [0]
 
 
 def lineplot(series, xlim, ylim, xticks, yticks, width=1500, height=520, xlabel="", ylabel="", title="",
@@ -23,7 +24,8 @@ def lineplot(series, xlim, ylim, xticks, yticks, width=1500, height=520, xlabel=
         o.append(f'<path d="M{L},{sy(v):.1f}h-8" stroke="{INK}" stroke-width="1.1"/><text x="{L - 13}" y="{sy(v) + 7:.1f}" text-anchor="end">{lab}</text>')
     if zero is not None:
         o.append(f'<path d="M{L},{sy(zero):.1f}h{pw}" stroke="{INK}" stroke-width="0.6" stroke-dasharray="2 5"/>')
-    o.append(f'<clipPath id="pc{id(series)}"><rect x="{L}" y="{T}" width="{pw}" height="{ph}"/></clipPath><g clip-path="url(#pc{id(series)})">')
+    _N[0] += 1
+    o.append(f'<clipPath id="pc{_N[0]}{width}{height}{len(series)}{int(abs(ylim[1]) * 10)}"><rect x="{L}" y="{T}" width="{pw}" height="{ph}"/></clipPath><g clip-path="url(#pc{_N[0]}{width}{height}{len(series)}{int(abs(ylim[1]) * 10)})">')
     for x, y, st in series:
         col = st.get("color", INK)
         if st.get("dots"):

@@ -503,7 +503,7 @@ def lettering():
     name("INVERMORROW", 362.5, 201.6, "town", 46, ls=5)
     name("Ferryton", 336.5, 262.0, "land", 24)
     name("Carlin Ness", 462.5, 157.0, "land", 32)
-    name("Lt. Fl. ev. half min.", 482.5, 159.5, "note", 21, anchor="start"); name("96 ft. vis. 15 m.", 482.5, 162.6, "note", 21, anchor="start")
+    name("Lt. Fl. ev. half min.", 482.5, 159.5, "note", 21, anchor="start"); _le = int(round((float(sample_f(hf, *to_sheet(478, 165))) - MHWS) / FT + 56 - 4)); name(f"{_le} ft. vis. {int(1.15 * (math.sqrt(_le) + math.sqrt(15.0)))} m.", 482.5, 162.6, "note", 21, anchor="start")
     name("Scaur Pt.", 430.5, 202.0, "land", 24)
     name("Herrick Head", 455.0, 301.5, "land", 30)
     name("Ferry Pt.", 337.5, 256.4, "land", 20)
@@ -576,37 +576,43 @@ def streams():
     for cx, cy, key in STREAM_STATIONS:
         j, i = int(round(cy / 2.0)), int(round(cx / 2.0))
         u = su[:, j - 1:j + 2, i - 1:i + 2].mean(axis=(1, 2)); v = sv[:, j - 1:j + 2, i - 1:i + 2].mean(axis=(1, 2))
-        e = se[:, j, i]
-        rising = np.gradient(e) > 0
         sp = np.hypot(u, v)
+        # the flood is the stream that sets in toward the harbour (westward here), whatever the level is doing:
+        # on the bar the ebb is still running hard out after the sea has begun to rise.
+        inward = u < 0
         out = {}
-        for nm, m in (("flood", rising), ("ebb", ~rising)):
+        for nm, m in (("flood", inward), ("ebb", ~inward)):
             if not m.any(): continue
             k = np.where(m)[0][np.argmax(sp[m])]
             # direction the water goes to; row index grows southward, so v>0 is southward on the sheet
             out[nm] = (float(sp[k]), float(np.degrees(np.arctan2(u[k], -v[k])) % 360), float(st[k]))
         STREAMS[key] = out
         x, y = to_sheet(cx, cy)
+        if "flood" not in out or "ebb" not in out: continue
+        if max(out["flood"][0], out["ebb"][0]) < 0.13: continue
+        # one fixed normal for the pair, so the two arrows and their rates sit on opposite sides of the station
+        af = math.radians(out["flood"][1])
+        nx_, ny_ = math.cos(af), math.sin(af)                # 90 degrees clockwise of the flood's set
+        if ny_ > 0: nx_, ny_ = -nx_, -ny_                    # flood above, ebb below, on the sheet
         for nm, (rate, brg, tk) in out.items():
-            if rate < 0.13: continue
             L = 54 + 26 * min(rate, 2.5)
-            off = -15 if nm == "flood" else 15
+            sgn = 1 if nm == "flood" else -1
             a = math.radians(brg)
             dx_, dy_ = math.sin(a), -math.cos(a)
             px_, py_ = -dy_, dx_
-            x0_, y0_ = x - dx_ * L / 2 + px_ * off, y - dy_ * L / 2 + py_ * off
-            x1_, y1_ = x + dx_ * L / 2 + px_ * off, y + dy_ * L / 2 + py_ * off
+            cxx, cyy = x + nx_ * 13 * sgn, y + ny_ * 13 * sgn
+            x0_, y0_ = cxx - dx_ * L / 2, cyy - dy_ * L / 2
+            x1_, y1_ = cxx + dx_ * L / 2, cyy + dy_ * L / 2
             d = f"M{x0_:.1f},{y0_:.1f}L{x1_:.1f},{y1_:.1f}"
             d += f"M{x1_ - dx_ * 15 + px_ * 5.5:.1f},{y1_ - dy_ * 15 + py_ * 5.5:.1f}L{x1_:.1f},{y1_:.1f}L{x1_ - dx_ * 15 - px_ * 5.5:.1f},{y1_ - dy_ * 15 - py_ * 5.5:.1f}"
             if nm == "flood":                                   # feathers on the tail
                 for q in (4, 12, 20):
                     fx, fy = x0_ + dx_ * q, y0_ + dy_ * q
-                    d += f"M{fx:.1f},{fy:.1f}l{(-dx_ * 9 - px_ * 8):.1f},{(-dy_ * 9 - py_ * 8):.1f}"
+                    d += f"M{fx:.1f},{fy:.1f}l{(-dx_ * 9 + nx_ * 8):.1f},{(-dy_ * 9 + ny_ * 8):.1f}"
             add("streams", f'<path class="strm" d="{d}"/>')
             rot = (brg - 90) % 360
             if 90 < rot < 270: rot -= 180
-            tx, ty = x + px_ * (off + (-9 if nm == "flood" else 22)) , y + py_ * (off + (-9 if nm == "flood" else 22))
-            tx, ty = x + px_ * off * 2.1 + (0), y + py_ * off * 2.1 + 6
+            tx, ty = cxx + nx_ * (15 if sgn > 0 else -27) , cyy + ny_ * (15 if sgn > 0 else -27)
             add("streams", f'<text class="note" font-size="19" text-anchor="middle" x="{tx:.1f}" y="{ty:.1f}" transform="rotate({rot:.1f} {tx:.1f} {ty:.1f})">{knots_q(rate)} kn.</text>')
         occupy(x, y, 150, 120)
     json.dump(STREAMS, open("work/streams.json", "w"), indent=1)
@@ -682,7 +688,7 @@ def dm(v, hemi):
     return d, m
 
 
-VIEW_H = 470      # extra sheet height for the view under the frame
+VIEW_H = 425      # extra sheet height for the view under the frame
 
 
 def coastal_view():
@@ -974,6 +980,9 @@ if __name__ == "__main__":
     lettering()
     spot_heights()
     border()
+    if os.environ.get("HARBOUR_FILM"):
+        write("work/chart-film.svg")
+        sys.exit()
     coastal_view()
     streams()
     print("soundings", soundings())

@@ -8,8 +8,9 @@ const path = require('path');
   await pg.goto('file://' + path.resolve(inp)); await pg.waitForTimeout(700);
   if (pdf && pdf !== '-') await pg.pdf({ path: pdf, width: '148mm', height: '210mm', printBackground: true, preferCSSPageSize: true });
   if (png) {
-    const el = (await pg.$$('.page'))[parseInt(idx || '0')];
-    await el.screenshot({ path: png });
+    const els = await pg.$$('.page');
+    if (idx === 'all') { for (let i = 0; i < els.length; i++) await els[i].screenshot({ path: png.replace('%d', String(i + 1).padStart(2, '0')) }); }
+    else await els[parseInt(idx || '0')].screenshot({ path: png });
   }
   await b.close();
 })();

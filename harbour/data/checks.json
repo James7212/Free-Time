@@ -1,0 +1,22 @@
+{
+ "sections": {
+  "the narrows": {
+   "flow_over_volume_change": 1.0574160016737608,
+   "correlation": 0.9995401173497266
+  },
+  "the reach": {
+   "flow_over_volume_change": 1.014531097703065,
+   "correlation": 0.9996536921573389
+  },
+  "near the mouth": {
+   "flow_over_volume_change": 1.0233768119641138,
+   "correlation": 0.9995987121917297
+  }
+ },
+ "prism_m3": 37589502.31764484,
+ "peak_flow_model": 4008.9573756535897,
+ "peak_flow_if_sinusoidal": 2641.1456506801205,
+ "mean_speed_at_peak": 1.7458559142252246,
+ "basin_volume_low": 4719215.176584098,
+ "basin_volume_high": 42308717.49422894
+}

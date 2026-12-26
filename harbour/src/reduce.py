@@ -76,8 +76,8 @@ def half_feet(m):
     return (f"{int(v)}\u00bd" if v % 1 else f"{int(v)}")
 
 
-def main():
-    rec = np.load("work/run-record.npz"); names = list(rec["names"])
+def main(recf="work/run-record.npz", verf="work/run-verify.npz", outdir="work"):
+    rec = np.load(recf); names = list(rec["names"])
     t = rec["t"]; sill = rec["rec"][:, names.index("sill")]
     th, yh = hourly(t, sill, 48.0, 48.0 + 29 * 24)
     print(f"{len(yh)} hourly ordinates, {EPOCH_REC + timedelta(hours=48):%d %b %Y} to {EPOCH_REC + timedelta(hours=48 + 29 * 24):%d %b %Y}")
@@ -115,8 +115,13 @@ def main():
     print(f"datum (low water of ordinary springs) {datum:+.3f} m;  springs rise {(lev['MHWS'] - datum) / FT:.2f} ft, neaps rise {(lev['MHWN'] - datum) / FT:.2f} ft")
     print(f"H.W.F.&C. {roman_hm(lev['HWFC'])}")
 
+    if verf == "none":
+        json.dump(dict(constants={n: dict(H=consts[n][0], g=consts[n][1], speed=astro.speed(n)) for n in consts}, twelfth=twelfth, Z0=z0, levels=lev, datum=datum),
+                  open(outdir + "/constants-november.json", "w"), indent=1)
+        print("constants written; the January record has not been opened.")
+        return
     # ---- the check: a fortnight of January 1894
-    ver = np.load("work/run-verify.npz"); vn = list(ver["names"])
+    ver = np.load(verf); vn = list(ver["names"])
     tv = ver["t"]; yv = ver["rec"][:, vn.index("sill")]
     m = tv >= 48.0
     tv, yv = tv[m], yv[m]
@@ -132,7 +137,33 @@ def main():
     print(f"January check: {len(dts)} high waters. time: mean {dts.mean():+.1f} min, sd {dts.std():.1f}, worst {np.abs(dts).max():.0f} min")
     print(f"               height: mean {dhs.mean() * 100:+.1f} cm, sd {dhs.std() * 100:.1f} cm, worst {np.abs(dhs).max() * 100:.0f} cm;  whole curve rms {dres.std() * 100:.1f} cm, mean {dres.mean() * 100:+.1f} cm")
 
-    out = dict(constants={n: dict(H=consts[n][0], g=consts[n][1], speed=astro.speed(n)) for n in consts},
+    from scipy import ndimage as ndi
+    slow = ndi.uniform_filter1d(dres, 25 * 60, mode="nearest"); fast = dres - slow
+    rn = sill[t >= 48] - computer.predict(consts, z0, EPOCH_REC, t[t >= 48])
+    slow_n = ndi.uniform_filter1d(rn, 25 * 60, mode="nearest")
+    lts, lhs = [], []
+    for a, b, k in tp_tab:
+        if k != "L": continue
+        near = min((x for x in tp_sea if x[2] == "L"), key=lambda x: abs(x[0] - a))
+        if abs(near[0] - a) < 3: lts.append((near[0] - a) * 60); lhs.append((near[1] - b, b))
+    lhs = np.array(lhs); lts = np.array(lts)
+    low = lhs[lhs[:, 1] < datum + 0.45]                      # the low waters predicted to fall within a foot and a half of the zero
+    # post hoc, and to be reported only as such: nu2 inferred from N2 as theory allows
+    cp, zp, _ = computer.analyse(th, yh, EPOCH_REC, ELEVEN + [twelfth], computer.INFER + [("NU2", "N2", 0.194)])
+    pp = computer.predict(cp, zp, EPOCH_VER, tv)
+    tpp = computer.turning_points(tv, pp); e2 = []; t2 = []
+    for a, b, k in tpp:
+        if k != "H": continue
+        near = min((x for x in tp_sea if x[2] == "H"), key=lambda x: abs(x[0] - a))
+        if abs(near[0] - a) < 3: e2.append(near[1] - b); t2.append((near[0] - a) * 60)
+    extra = dict(split=dict(fast=float(fast.std()), slow=float(slow.std()), slow_min=float(slow.min()), slow_max=float(slow.max()),
+                            nov_slow_min=float(slow_n.min()), nov_slow_max=float(slow_n.max()), nov_fast=float((rn - slow_n).std())),
+                 low_waters=dict(n=int(len(lts)), dt_mean=float(lts.mean()), dt_sd=float(lts.std()), dh_mean=float(lhs[:, 0].mean()), dh_sd=float(lhs[:, 0].std()),
+                                 n_lowest=int(len(low)), lowest_dh_mean=float(low[:, 0].mean()) if len(low) else 0.0, lowest_dh_max=float(low[:, 0].max()) if len(low) else 0.0),
+                 age_hours=float(((consts["S2"][1] - consts["M2"][1]) % 360) / (30.0 - astro.speed("M2"))),
+                 posthoc=dict(what="nu2 inferred from N2 at 0.194", dh_sd=float(np.std(e2)), dt_sd=float(np.std(t2)), N2=cp["N2"]))
+    print("low waters:", extra["low_waters"]); print("post hoc:", extra["posthoc"]); print("age of the tide, hours:", round(extra["age_hours"], 1))
+    out = dict(extra=extra, constants={n: dict(H=consts[n][0], g=consts[n][1], speed=astro.speed(n)) for n in consts},
                eleven={n: dict(H=c11[n][0], g=c11[n][1]) for n in c11},
                twelfth=twelfth, Z0=z0, levels=lev, datum=datum,
                rms_eleven=float(r11.std()), rms_twelve=float(res.std()),
@@ -140,36 +171,46 @@ def main():
                check=dict(n=int(len(dts)), dt_mean=float(dts.mean()), dt_sd=float(dts.std()), dt_worst=float(np.abs(dts).max()),
                           dh_mean=float(dhs.mean()), dh_sd=float(dhs.std()), dh_worst=float(np.abs(dhs).max()),
                           rms=float(dres.std()), mean=float(dres.mean())))
-    json.dump(out, open("work/constants.json", "w"), indent=1)
+    json.dump(out, open(outdir + "/constants.json", "w"), indent=1)
     json.dump(dict(CD=datum, MHWS=lev["MHWS"], MHWN=lev["MHWN"], hwfc=roman_hm(lev["HWFC"]),
-                   springs=half_feet(lev["MHWS"] - datum), neaps=half_feet(lev["MHWN"] - datum)), open("work/levels.json", "w"))
+                   springs=half_feet(lev["MHWS"] - datum), neaps=half_feet(lev["MHWN"] - datum)), open(outdir + "/levels.json", "w"))
 
     # ---- figures
+    SUB = str.maketrans("0123456789", "\u2080\u2081\u2082\u2083\u2084\u2085\u2086\u2087\u2088\u2089")
+    GREEK = {"MU2": "\u03bc2", "NU2": "\u03bd2", "L2": "L2", "MM": "the weather", "MSF": ""}
+    def symb(n):
+        n = GREEK.get(n, n)
+        return (n[0] + n[1:].translate(SUB)) if n[:1].isdigit() else n.translate(SUB)
     dd = lambda hrs: hrs / 24.0
+    Wd = 1000; mg = (78, 14, 16, 66)
+    top = float(np.ceil(max((sill.max() - datum) / FT, (yv.max() - datum) / FT) / 5) * 5)
     xt = [(d, str(d + 1) if d < 30 else str(d - 29)) for d in range(2, 32, 2)]
-    f1 = figs.lineplot([(dd(t[::6]), (sill[::6] - datum) / FT, dict(width=1.1))], (2, 31), (-3, 20),
-                       xt, [(v, str(v)) for v in range(0, 21, 5)], ylabel="feet above the zero", height=430,
-                       xlabel="November 1893 \u2014 December", title="The gauge\u2019s record: the water at the harbour wall", zero=0)
-    open("work/fig-record.svg", "w").write(f1)
-    f2 = figs.lineplot([(speeds, amp * 100, dict(width=1.2))], (0, 120), (0, max(6.0, amp.max() * 110)),
-                       [(v, f"{v}\u00b0") for v in range(0, 121, 15)], [(v, str(v)) for v in range(0, int(max(6, amp.max() * 110)) + 1, 2)],
-                       ylabel="centimetres", xlabel="speed, degrees an hour", height=430,
-                       title="What eleven columns leave behind",
-                       notes=[(s, a * 100 + 0.25, n if abs(dsp) < 0.15 else "?", "middle") for a, s, n, dsp in peaks[:6]])
-    open("work/fig-residual.svg", "w").write(f2)
-    d0 = 2.0
+    f1 = figs.lineplot([(dd(t[::6]), (sill[::6] - datum) / FT, dict(width=1.0))], (2, 31), (-4, top),
+                       xt, [(v, str(v)) for v in range(0, int(top) + 1, 5)], ylabel="feet above the zero", width=Wd, height=330, margins=mg,
+                       xlabel="November 1893, and the 1st of December", zero=0)
+    open(outdir + "/fig-record.svg", "w").write(f1)
+    ai = amp / FT * 12
+    ymax = float(np.ceil(ai.max() * 1.15))
+    f2 = figs.lineplot([(speeds, ai, dict(width=1.1))], (0, 120), (0, ymax),
+                       [(v, f"{v}\u00b0") for v in range(0, 121, 15)], [(v, str(v)) for v in range(0, int(ymax) + 1, 1 if ymax <= 5 else 2)],
+                       ylabel="inches", xlabel="speed, degrees an hour", width=Wd, height=330, margins=mg,
+                       notes=[(s_ + (-1.2 if (s_ > 5 and any(0 < p2[1] - s_ < 4 for p2 in peaks[:5])) else 1.6), a_ / FT * 12 - 0.02 * ymax, symb(n_),
+                               "end" if (s_ > 5 and any(0 < p2[1] - s_ < 4 for p2 in peaks[:5])) else "start")
+                              for k, (a_, s_, n_, dsp) in enumerate(peaks[:5]) if abs(dsp) < 0.15 and a_ > 0.02])
+    open(outdir + "/fig-residual.svg", "w").write(f2)
     xt = [(d, str(13 + d)) for d in range(2, 18)]
-    f3 = figs.lineplot([(dd(tv[::4]), (yv[::4] - datum) / FT, dict(width=2.6, color="#b9ad90")),
-                        (dd(tv[::4]), (pv[::4] - datum) / FT, dict(width=1.0))], (2, 17), (-3, 20),
-                       xt, [(v, str(v)) for v in range(0, 21, 5)], ylabel="feet above the zero", height=430,
-                       xlabel="January 1894", title="Her figures (black) laid on the water (grey)", zero=0)
-    open("work/fig-check.svg", "w").write(f3)
-    f4 = figs.lineplot([(dd(tv[::4]), dres[::4] / FT * 12, dict(width=1.1))], (2, 17), (-12, 12),
-                       xt, [(v, f"{v:+d}" if v else "0") for v in range(-12, 13, 6)], ylabel="inches", height=330,
-                       xlabel="January 1894", title="The water less her figures", zero=0)
-    open("work/fig-check-diff.svg", "w").write(f4)
+    f3 = figs.lineplot([(dd(tv[::4]), (yv[::4] - datum) / FT, dict(width=3.0, color="#b3a688")),
+                        (dd(tv[::4]), (pv[::4] - datum) / FT, dict(width=0.9))], (2, 17), (-4, top),
+                       xt, [(v, str(v)) for v in range(0, int(top) + 1, 5)], ylabel="feet above the zero", width=Wd, height=290, margins=mg,
+                       xlabel="January 1894: the figures in black, laid on the water in grey", zero=0)
+    open(outdir + "/fig-check.svg", "w").write(f3)
+    lim = float(np.ceil(np.abs(dres).max() / FT * 12 / 6) * 6)
+    f4 = figs.lineplot([(dd(tv[::4]), dres[::4] / FT * 12, dict(width=1.0))], (2, 17), (-lim, lim),
+                       xt, [(v, f"{v:+d}" if v else "0") for v in range(-int(lim), int(lim) + 1, 6 if lim <= 18 else 12)], ylabel="inches", width=Wd, height=235, margins=mg,
+                       xlabel="January 1894: the water less the figures", zero=0)
+    open(outdir + "/fig-check-diff.svg", "w").write(f4)
     return out
 
 
 if __name__ == "__main__":
-    main()
+    main(*sys.argv[1:])

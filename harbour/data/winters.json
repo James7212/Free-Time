@@ -1,0 +1,83 @@
+{
+ "fortnight_sd_model_cm": 3.1903322093240476,
+ "cases": [
+  {
+   "weather": "the model's weather",
+   "sd_cm": 3.343384453790868,
+   "r": 1.0,
+   "p10": 31.0,
+   "p50": 50.0,
+   "p90": 64.0,
+   "never": 0.0020000000000000018
+  },
+  {
+   "weather": "the model's weather",
+   "sd_cm": 3.343384453790868,
+   "r": 2.0,
+   "p10": 22.0,
+   "p50": 33.0,
+   "p90": 42.0,
+   "never": 0.0
+  },
+  {
+   "weather": "the model's weather",
+   "sd_cm": 3.343384453790868,
+   "r": 4.0,
+   "p10": 14.0,
+   "p50": 22.0,
+   "p90": 28.0,
+   "never": 0.0
+  },
+  {
+   "weather": "the model's weather",
+   "sd_cm": 3.343384453790868,
+   "r": 8.0,
+   "p10": 10.0,
+   "p50": 15.0,
+   "p90": 18.0,
+   "never": 0.0
+  },
+  {
+   "weather": "a rougher sea, 6 cm",
+   "sd_cm": 6.0,
+   "r": 1.0,
+   "p10": 40.0,
+   "p50": 65.0,
+   "p90": 77.0,
+   "never": 0.32999999999999996
+  },
+  {
+   "weather": "a rougher sea, 6 cm",
+   "sd_cm": 6.0,
+   "r": 2.0,
+   "p10": 30.0,
+   "p50": 47.0,
+   "p90": 61.0,
+   "never": 0.0
+  },
+  {
+   "weather": "a rougher sea, 6 cm",
+   "sd_cm": 6.0,
+   "r": 4.0,
+   "p10": 20.0,
+   "p50": 31.0,
+   "p90": 39.0,
+   "never": 0.0
+  },
+  {
+   "weather": "a rougher sea, 6 cm",
+   "sd_cm": 6.0,
+   "r": 8.0,
+   "p10": 14.0,
+   "p50": 21.0,
+   "p90": 26.0,
+   "never": 0.0
+  }
+ ],
+ "example": {
+  "r": 4.0,
+  "sure_in": 1912,
+  "winters": 19,
+  "slope_mm": 5.1511284512996
+ }
+}
