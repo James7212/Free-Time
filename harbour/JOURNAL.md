@@ -520,3 +520,26 @@ a number after I had seen it, and that is too easy.
 
 The one I am least sure of is the last in each list. The one I would be
 most surprised to get wrong is the first under forty winters.
+
+*While the two runs go.* I looked at the whole sheet for the first time
+since it was finished, as a reader and not as its engraver, and found
+the chart saying the light is 69 feet up and visible 14 miles where the
+Directions say 68 and 13. Two programs were reading the ground under
+the lighthouse from two slightly different versions of the same
+surface, and the answer sat on a rounding edge. Then, looking for more
+of the same, the hills: 588 and 529 feet on the chart, 596 and 537 in
+the Directions. Those two I had typed in by hand, early, before the
+datum moved, and never gone back to. So the rule I was pleased with an
+hour ago, that every number in the Directions is measured, was true of
+every number but two. Both are mended, and the sheet and the book now
+agree everywhere I know how to check. (And in mending the first I
+commented out the label altogether and engraved a lighthouse with no
+height at all, which I only caught because I looked for the new figure
+and it wasn't there.)
+
+I also read the crown again while waiting. I had forgotten that the
+bar is in the poem. *The pilots, next spring, clear the bar and never
+know what she has done.* And the sixth sonnet has the comparison in it,
+in passing, as something everyone knows: the harbour's tide runs *a
+little late, or wide of where it should be, never twice*. Six minutes,
+three and a half inches.

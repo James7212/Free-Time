@@ -52,8 +52,8 @@ def write(F, T):
       f'All bearings in these directions are magnetic, the variation being 21\u00b0 10\u2032 W. in 1893; depths are those of low water of ordinary springs, '
       f'which is the zero of the harbour gauge.</p>')
     A(f'<h3>Aspect.</h3><p>The land northward of the entrance is a ridge of even outline, falling eastward to <b>Carlin Ness</b>, a low point of rock. '
-      f'Hill of Tarrel, 596 feet, {miles(F["tarrel_from_light"][1], 2)} miles {point(mag(F["tarrel_from_light"][0]))} of the Ness, is the highest land in sight from the offing. Southward of the entrance '
-      f'the shore is lower as far as Herrick Head, behind which Law of Morrow rises to 537 feet. The entrance does not open until it bears '
+      f'Hill of Tarrel, {F["tarrel_ft"]} feet, {miles(F["tarrel_from_light"][1], 2)} miles {point(mag(F["tarrel_from_light"][0]))} of the Ness, is the highest land in sight from the offing. Southward of the entrance '
+      f'the shore is lower as far as Herrick Head, behind which Law of Morrow rises to {F["law_ft"]} feet. The entrance does not open until it bears '
       f'westward, and a stranger will know it sooner by the lighthouse than by the land. A view is given on the chart.</p>')
     A(f'<h3>Light.</h3><p>On Carlin Ness, in Lat. {lla[0]}\u00b0 {lla[1]}\u2032 {lla[2]:02d}\u2033 N., Long. {llo[0]}\u00b0 {llo[1]}\u2032 {llo[2]:02d}\u2033 W., a tower '
       f'{F["light_tower_ft"]} feet high shows a white light, flashing every half minute, at {F["light_elev_ft"]} feet above high water, visible {F["light_vis_mi"]} miles. '

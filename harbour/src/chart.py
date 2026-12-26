@@ -503,7 +503,8 @@ def lettering():
     name("INVERMORROW", 362.5, 201.6, "town", 46, ls=5)
     name("Ferryton", 336.5, 262.0, "land", 24)
     name("Carlin Ness", 462.5, 157.0, "land", 32)
-    name("Lt. Fl. ev. half min.", 482.5, 159.5, "note", 21, anchor="start"); _le = int(round((float(sample_f(hf, *to_sheet(478, 165))) - MHWS) / FT + 56 - 4)); name(f"{_le} ft. vis. {int(1.15 * (math.sqrt(_le) + math.sqrt(15.0)))} m.", 482.5, 162.6, "note", 21, anchor="start")
+    # the ground under the light is read exactly as facts.py reads it, so the sheet and the Directions agree
+    name("Lt. Fl. ev. half min.", 482.5, 159.5, "note", 21, anchor="start"); _le = int(round((float(ndi.map_coordinates(np.load("work/bathy.npz")["h"], [[165.0], [478.0]], order=1, mode="nearest")[0]) - MHWS) / FT + 56 - 4)); name(f"{_le} ft. vis. {int(1.15 * (math.sqrt(_le) + math.sqrt(15.0)))} m.", 482.5, 162.6, "note", 21, anchor="start")
     name("Scaur Pt.", 430.5, 202.0, "land", 24)
     name("Herrick Head", 455.0, 301.5, "land", 30)
     name("Ferry Pt.", 337.5, 256.4, "land", 20)

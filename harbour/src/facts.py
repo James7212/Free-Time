@@ -179,6 +179,8 @@ def gather():
     F["carlin_herrick"] = bearing(P["light"], P["herrick"])
     F["mouth_from_light"] = bearing(P["light"], P["mouth"])
     F["tarrel_from_light"] = bearing(P["light"], (354, 93)); F["law_from_herrick"] = bearing(P["herrick"], (395, 372))
+    # heights of the hills as the chart gives them: the summit cell, in feet above high water springs
+    F["tarrel_ft"] = int(round((h[93, 354] - lev["MHWS"]) / FT)); F["law_ft"] = int(round((h[372, 395] - lev["MHWS"]) / FT))
     # the track in from the southward: steering for the lighthouse, to meet the leading line outside the buoy
     xr = 505.0; yr = P["front"][1] + (xr - P["front"][0]) / ux * uy
     F["south_meet"] = (xr, yr); F["south_brg"] = bearing((xr, yr), P["light"])[0]
