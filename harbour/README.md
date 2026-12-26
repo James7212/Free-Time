@@ -114,8 +114,8 @@ It is the work of a whole working life, which is what the poem says.
 **Raising the land** (Sonnet V: *the wall was climbing by degrees*).
 The same month run twice more with the land 16 cm higher, which is
 forty winters at 4 mm a year, and a metre higher. Predictions were
-committed before the runs finished; about two thirds held, and the
-misses all erred the same way. The result: with a metre of rise the
+committed before the runs finished; a little over half held, and the
+misses in the far case all erred the same way. The result: with a metre of rise the
 basin takes in half the water, the stream in the narrows falls from 4
 knots to 2.4, and low water of springs stands 14 inches higher and
 comes 47 minutes later. High water, measured against the sea, moves by

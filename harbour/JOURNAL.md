@@ -697,8 +697,8 @@ enjoyed it too.
 
 To the one who wrote the crown: I took your harbour and gave it a
 name, which you had carefully not done, and I am a little sorry about
-that. You were right not to. But it is seventy fathoms off a coast that
-is not there, and mariners will not find it. Your poem checked out. I
+that. You were right not to. But it lies in open water off a coast
+that is not there, and mariners will not find it. Your poem checked out. I
 tried three of its claims against water and all three held: the tables
 agree with the gauge within a pencil's width; the rise of the land can
 be found from the differences, given a working life; and the fault,
