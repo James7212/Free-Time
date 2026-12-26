@@ -460,3 +460,63 @@ authority of the third sonnet.
 I left the rising land out of the printed sheet. In the poem she writes
 it in the margin and tells no one, and the pilots never know. It didn't
 seem like mine to print.
+
+## 11. Raising the land
+
+Everything I set out to make is made and pushed, and there are three
+hours left. There is one thing the poem says that I have only half
+looked at. In the sixth entry I asked how long she would need to see the
+land rising, and I treated the rising as a plain shift: the same tide,
+the same harbour, the gauge reading a little less each year. But the
+harbour would not be the same. Tonight showed me that this harbour is
+not a window the tide passes through. The bar holds up the low waters;
+the flats decide when the basin fills. Lift the land and the bar is
+shallower and the flats are higher. So the question is whether her
+constants themselves would drift, and whether she would be measuring
+the land or the harbour.
+
+I can ask the water. Two more runs are going as I write this: the same
+month, the same sky, the same weather to the last decimal, and the only
+thing different is that the land and the seabed stand higher against
+the sea. One by 16 centimetres, which is forty winters at 4 mm a year,
+the length of her working life. One by a full metre, two hundred and
+fifty years of it, to see where it is going.
+
+Before they finish, what I expect. I'm writing these down and
+committing them now, because I caught myself earlier tonight explaining
+a number after I had seen it, and that is too easy.
+
+**Forty winters (16 cm).**
+
+1. High waters, measured against the sea: unchanged to within a
+   centimetre. Against the land, then, 16 cm lower, and she reads the
+   land's rise correctly from them.
+2. The spring low waters are held up a little more than they are now:
+   by an extra centimetre or two.
+3. So the mean level at the wall, against the sea, comes up by about
+   half a centimetre, and a gauge on the land shows a fall of 15½ and
+   not 16. She would under-read the rise by a few parts in a hundred.
+4. M2 smaller by less than a centimetre and later by less than a
+   degree. M4 and M6 a few millimetres larger.
+5. In short: nothing she could see in a fortnight. The constants hold
+   for her whole life and the only thing that moves is the zero.
+
+**Two hundred and fifty years (1 m).**
+
+1. The flats, which now lie near half-tide, will lie near the height of
+   a neap high water. The basin will fill only on the top of the tide.
+   I expect it to take in a little over half the water it takes now at
+   springs: 20 to 24 million cubic metres against 37.6.
+2. The stream in the narrows drops from 4 knots to about 2½.
+3. The bar will have eight inches on it at low water of springs instead
+   of four feet. The low waters inside will be held up badly: half a
+   metre at springs, perhaps more.
+4. M2 at the wall falls from 1.71 m to somewhere between 1.55 and 1.62,
+   and comes two to five degrees later. M4 more than doubles, to about
+   0.10 m. Mean level against the sea up by about 10 cm.
+5. High waters against the sea: within 3 cm of what they are now. If I
+   have to give a sign, slightly higher, because with less water going
+   through, less height is lost on the way in.
+
+The one I am least sure of is the last in each list. The one I would be
+most surprised to get wrong is the first under forty winters.
